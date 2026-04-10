@@ -1,0 +1,233 @@
+/* ── Dashboard ── */
+.dash { display: flex; flex-direction: column; gap: 32px; }
+
+/* Header */
+.dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash-greeting {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.dash-meta {
+  font-size: 12px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  letter-spacing: 0.3px;
+}
+
+/* Stat cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  animation: fadeUp 0.3s ease both;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.stat-card.gold-accent::after  { background: var(--gold); }
+.stat-card.green-accent::after { background: var(--green); }
+.stat-card.blue-accent::after  { background: var(--blue); }
+.stat-card.red-accent::after   { background: var(--red); }
+
+.stat-card:hover { border-color: var(--navy-5); transform: translateY(-2px); }
+.stat-card:hover::after { opacity: 1; }
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-family: var(--font-mono);
+  margin-bottom: 14px;
+}
+
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.stat-card.gold-accent  .stat-value { color: var(--gold); }
+.stat-card.green-accent .stat-value { color: var(--green); }
+.stat-card.blue-accent  .stat-value { color: var(--blue); }
+.stat-card.red-accent   .stat-value { color: var(--red); }
+
+/* Section */
+.section { display: flex; flex-direction: column; gap: 14px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.1px;
+}
+
+/* Actions grid */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.action-card {
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.18s;
+  cursor: pointer;
+}
+.action-card:hover {
+  border-color: var(--gold-border);
+  background: var(--gold-bg);
+}
+.action-card:hover .action-arrow { color: var(--gold); }
+
+.action-icon-wrap {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--navy-3);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.18s;
+}
+.action-card:hover .action-icon-wrap {
+  border-color: var(--gold-border);
+  background: var(--gold-bg);
+}
+
+.action-icon-wrap svg {
+  width: 15px; height: 15px;
+  stroke: var(--slate); fill: none; stroke-width: 1.5;
+  transition: stroke 0.18s;
+}
+.action-card:hover .action-icon-wrap svg { stroke: var(--gold); }
+
+.action-title { font-size: 13px; font-weight: 500; color: var(--text-2); }
+.action-sub   { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.action-arrow { margin-left: auto; font-size: 14px; color: var(--navy-5); transition: color 0.15s; flex-shrink: 0; }
+
+/* Campaign rows */
+.campaigns-wrap { display: flex; flex-direction: column; gap: 6px; }
+
+.campaign-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  transition: all 0.16s;
+  animation: fadeUp 0.3s ease both;
+}
+.campaign-row:hover { border-color: var(--navy-5); background: var(--navy-3); }
+
+.campaign-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--navy-5);
+  min-width: 20px;
+  text-align: right;
+}
+
+.campaign-info { flex: 1; min-width: 0; }
+.campaign-subject {
+  font-size: 13px; font-weight: 500; color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.campaign-meta {
+  font-size: 11px; color: var(--text-3);
+  font-family: var(--font-mono); margin-top: 3px;
+}
+
+.campaign-bar { width: 90px; flex-shrink: 0; }
+.bar-track { height: 2px; background: var(--navy-4); border-radius: 99px; overflow: hidden; }
+.bar-fill  { height: 100%; background: var(--gold); border-radius: 99px; opacity: 0.7; }
+.bar-label { font-size: 10px; color: var(--text-3); font-family: var(--font-mono); margin-top: 4px; text-align: right; }
+
+.campaign-badges { display: flex; gap: 5px; flex-shrink: 0; }
+
+/* Empty state */
+.empty-state {
+  background: var(--navy-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--r);
+  padding: 48px 32px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.empty-title { font-family: var(--font-serif); font-size: 17px; color: var(--text-2); }
+.empty-sub   { font-size: 13px; color: var(--text-3); }
+
+/* Loading rows */
+.loading-row {
+  height: 60px;
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  margin-bottom: 6px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stats-grid   { grid-template-columns: repeat(2, 1fr); }
+  .actions-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .dash-head  { flex-direction: column; align-items: stretch; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-value { font-size: 26px; }
+  .stat-card  { padding: 16px; }
+  .actions-grid { grid-template-columns: 1fr; }
+  .campaign-bar { display: none; }
+  .campaign-row { padding: 12px 14px; }
+  .campaign-index { display: none; }
+}
